@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Laptop Battery Health — Data Insights</title>
+
+  <!-- CONNECT CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ===== STICKY HEADER ===== -->
+  <header class="main-header">
+    <h1>
+      <span class="title-primary">Laptop Battery Health</span><br>
+      <span class="title-secondary">What Usage Data Reveals</span>
+    </h1>
+    <p>
+      This project analyzes real-world laptop battery usage data to understand which factors most strongly influence long-term battery health. By examining differences across laptop brands, daily usage patterns, and charging cycles, the project highlights practical insights into how battery performance changes over time and what users can expect as their devices age.
+    </p>
+  </header>
+
+  <!-- ===== DATA OVERVIEW ===== -->
+  <section>
+    <h2>Dataset Overview</h2>
+    <p>
+      The dataset, obtained from Kaggle, comprises structured observations of laptop battery usage and condition. Each row corresponds to an individual laptop instance, while the columns capture key variables including laptop brand, average daily usage hours, cumulative charging cycles, and remaining battery health percentage. These attributes support comparative evaluation across manufacturers, usage intensity, and long-term charging behavior, enabling descriptive assessment of factors associated with battery degradation in real-world conditions.
+    </p>
+  </section>
+
+  <!-- ===== INSIGHT 1 ===== -->
+  <section>
+    <h2>Insight 1: Brand Differences Are Clearly Observable</h2>
+    <p>
+      The data is grouped by laptop brand, and the average battery health percentage is calculated for each group. These averages are then sorted from highest to lowest to highlight differences in battery performance across brands. The results are visualized using a bar chart, with brands displayed along the horizontal axis and average battery health shown on the vertical axis.
+    </p>
+     
+    <div class="insight-grid">
+      <div class="insight-text">
+        <h3>Question</h3>
+        <p>Do laptop brands differ in average battery health?</p>
+
+        <h3>Method</h3>
+        <p>Battery health values were grouped by brand and averaged.</p>
+
+        <h3>Answer</h3>
+        <p>Some brands consistently maintain higher battery health.</p>
+      </div>
+
+      <div>
+        <canvas id="brandChart"></canvas>
+      </div>
+    </div>
+
+    <div class="insight-conclusion">
+      <strong>Conclusion:</strong> Brand-level design and power management decisions
+      meaningfully influence battery longevity.
+    </div>
+  </section>
+
+  <!-- ===== INSIGHT 2 (LINE GRAPH: CHARGING CYCLES) ===== -->
+  <section>
+    <h2>Insight 2: Battery Health Declines with Increasing Charging Cycles</h2>
+     <p>This insight examines how battery health changes as the number of charging cycles increases over time. Battery health values were plotted against cumulative charging cycles to observe both the overall trend and short-term variation. The results show a clear downward pattern, indicating that battery health declines as charging cycles accumulate. While the decline is not perfectly smooth, the fluctuations reflect natural differences in usage and charging behavior across devices rather than inconsistencies in the trend. Overall, charging cycles emerge as a strong indicator of long-term battery degradation.</p>
+    <div class="insight-grid">
+      <div class="insight-text">
+        <h3>Question</h3>
+        
+        <p>How does the number of charging cycles affect battery health over time?</p>
+
+        <h3>Method</h3>
+        <p>
+          Battery health was plotted against cumulative charging cycles using a continuous
+          line chart. Each point represents an observed average battery health value at a
+          given charging cycle count, allowing the overall trend and short-term
+          fluctuations to be examined.
+        </p>
+
+        <h3>Answer</h3>
+        <p>
+          Battery health shows a clear downward trend as charging cycles increase, with
+          noticeable fluctuations that reflect real-world variation rather than a smooth,
+          linear decline.
+        </p>
+      </div>
+
+      <div>
+        <canvas id="usageChart"></canvas>
+      </div>
+    </div>
+
+    <div class="insight-conclusion">
+      <strong>Conclusion:</strong> Repeated charging cycles are a primary driver of
+      long-term battery degradation, outweighing the impact of short-term usage behavior.
+    </div>
+  </section>
+
+  <!-- ===== INSIGHT 3 ===== -->
+  <section>
+    <h2>Insight 3: Charging Cycles Have the Strongest Impact</h2>
+ <p>This insight evaluates the relationship between charging cycles and battery health by grouping charging cycles into defined ranges and calculating the average battery health within each group. The results show a steady and consistent decline in battery health as the number of charging cycles increases, with the highest health observed in the lowest cycle range and the lowest health in the highest range. This pattern indicates that repeated charging over time has a stronger and more predictable impact on battery degradation than other factors examined, making charging behavior the most important long-term influence on battery health.</p>
+    <div class="insight-grid">
+      <div class="insight-text">
+        <h3>Question</h3>
+        <p>What is the effect of charging cycles on battery health?</p>
+
+        <h3>Method</h3>
+        <p>Charging cycles were grouped into ranges and averaged.</p>
+
+        <h3>Answer</h3>
+        <p>Battery health declines steadily as charging cycles increase.</p>
+      </div>
+
+      <div>
+        <table>
+          <thead>
+            <tr>
+              <th>Charging Cycles</th>
+              <th>Avg Battery Health (%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>0–200</td><td>95</td></tr>
+            <tr><td>201–400</td><td>88</td></tr>
+            <tr><td>401–600</td><td>80</td></tr>
+            <tr><td>601–800</td><td>70</td></tr>
+            <tr><td>801+</td><td>60</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="insight-conclusion">
+      <strong>Conclusion:</strong> Charging behavior is the most important long-term
+      factor affecting battery health.
+    </div>
+  </section>
+ 
+  <section class="decision-summary">
+  <h2>Which Laptop Should You Choose?</h2>
+
+  <p class="summary-intro">
+    Based on observed battery health patterns across brands, usage levels, and charging
+    behavior, the following recommendations highlight which laptops are better suited
+    for long-term battery performance.
+  </p>
+
+ <div class="recommendation-grid">
+  <div class="recommendation positive">
+    <h3>Recommended</h3>
+    <p class="brand">
+      Brands with consistently higher battery health (e.g., Apple)
+    </p>
+    <p class="description">
+      These laptops demonstrate stronger battery retention over time, even as charging
+      cycles increase. They are well suited for users who prioritize long-term reliability
+      and want to minimize battery degradation across extended usage periods.
+    </p>
+  </div>
+
+  <div class="recommendation caution">
+    <h3>Consider Carefully</h3>
+    <p class="brand">
+      Brands with lower average battery health
+    </p>
+    <p class="description">
+      These laptops may experience faster battery wear, particularly under heavy or
+      long-term usage. Users choosing these options should plan for earlier battery
+      replacement or monitor battery health more closely over time.
+    </p>
+  </div>
+</div>
+
+<div class="key-takeaway">
+  <h3>Key Takeaway</h3>
+  <p>
+    Charging behavior has a greater impact on battery health than daily usage alone.
+    While brand choice plays an important role, managing charging cycles effectively is
+    critical to extending battery lifespan regardless of the device selected.
+  </p>
+</div>
+
+
+  <!-- ===== CONNECT JS ===== -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>
